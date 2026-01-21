@@ -20,6 +20,7 @@
         ];
 
         Console.WriteLine($"Number of items in the collection: {data.Length}");
+        Console.WriteLine("a ver si es la solucione je");
         Console.WriteLine($"Number of duplicates: {CountDuplicates(data)}");
         Console.WriteLine($"Number of duplicates (alternate): {CountDuplicatesAlternate(data)}");
     }

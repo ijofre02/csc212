@@ -3,7 +3,8 @@
 /// added and allows customers to be serviced.
 /// </summary>
 public class CustomerService {
-    public static void Run() {
+    public static void Run()
+    {
         // Example code to see what's in the customer service queue:
         // var cs = new CustomerService(10);
         // Console.WriteLine(cs);
@@ -11,22 +12,41 @@ public class CustomerService {
         // Test Cases
 
         // Test 1
-        // Scenario: 
-        // Expected Result: 
+        // Scenario: Create a queue with an invalid size (0)
+        // Expected Result: max_size defaults to 10
         Console.WriteLine("Test 1");
-
-        // Defect(s) Found: 
+        var cs1 = new CustomerService(0);
+        Console.WriteLine(cs1);
+        // Defect(s) Found: No defect Found
 
         Console.WriteLine("=================");
 
         // Test 2
-        // Scenario: 
-        // Expected Result: 
+        // Scenario: Serve a customer when the queue is empty
+        // Expected Result: Display an error message
         Console.WriteLine("Test 2");
 
-        // Defect(s) Found: 
+        //var cs2 = new CustomerService(5);
+        //cs2.ServeCustomer();
+
+        // Defect(s) Found: Program crashes
 
         Console.WriteLine("=================");
+
+        // Test 3
+        // Scenario: Add customers untill the queue is full, then try to add one more.
+        // Expected Result: Error message is displayed and customer si not added.
+        Console.WriteLine("Test 3");
+
+        var cs3 = new CustomerService(1);
+
+        // first costumer (should be added)
+        cs3.AddNewCustomer();
+        Console.WriteLine(cs3);
+
+        // Second customer (should not be added)
+        cs3.AddNewCustomer();
+        Console.WriteLine(cs3);
 
         // Add more Test Cases As Needed Below
     }
@@ -67,7 +87,7 @@ public class CustomerService {
     /// </summary>
     private void AddNewCustomer() {
         // Verify there is room in the service queue
-        if (_queue.Count > _maxSize) {
+        if (_queue.Count >= _maxSize) {
             Console.WriteLine("Maximum Number of Customers in Queue.");
             return;
         }

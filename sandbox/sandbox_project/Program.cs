@@ -9,50 +9,67 @@ public class Program
         // with any code or ideas you have that do not directly apply to
         // one of your projects.
 
+        public static class MysteryStack2
+    {
+        private static bool IsFloat(string text)  //Create a function, IsFloat? It need a string text
+        {
+            return float.TryParse(text, out _);   // Te text is a valid number? bool answer
+        }  // Esto no se ejecuta primero, aca decimos, che compilador, si algun dia alguien llama a IsFloat, esto tiene que hacer...
 
-        Console.WriteLine("\n======================\nSimple Queue\n======================");
+        public static float Run(string text)  //Create a function that calls Run and need a string text to work
+        {
+            var stack = new Stack();        // Create a new Stack
+            foreach (var item in text.Split(' '))  // Lets take the spaces from the  text
+            {
+                if (item == "+" || item == "-" || item == "*" || item == "/")   // There is some + or - or * or / ??
+                {
+                    if (stack.Count < 2)   // If tha stack is 1 or 0, it will int into error secuences (It will be allwais 0 because never push)
+                        throw new ApplicationException("Invalid Case 1!");  //e.j 3 +
 
-        var queue = new Queue<int>();
-        queue.Enqueue(1); /* 1 */
-        queue.Enqueue(2); /* 1,2 */
-        queue.Enqueue(3); /* 1,2,3 */
-        queue.Dequeue();
-        queue.Dequeue();
-        queue.Enqueue(4); /* 3,4 */
-        queue.Enqueue(5); /*3,4,5 */
-        queue.Dequeue();/* 4,5 */
-        queue.Enqueue(6); /* 4,5,6 */
-        queue.Enqueue(7);
-        queue.Enqueue(8);
-        queue.Enqueue(9); /*4,5,6,7,8,9 */
-        queue.Dequeue(); 
-        queue.Dequeue(); /* 6,7,8,9*/
-        queue.Enqueue(10); /* 6,7,8,9,10 */
-        queue.Dequeue();
-        queue.Dequeue();
-        queue.Dequeue(); /*9,10*/
-        queue.Enqueue(11);
-        queue.Enqueue(12);/* 9,10,11,12 */
-        queue.Dequeue();
-        queue.Dequeue();
-        queue.Dequeue(); /* 12 */
-        queue.Enqueue(13);
-        queue.Enqueue(14);
-        queue.Enqueue(15);
-        queue.Enqueue(16); /* 12,13,14,15,16 */
-        queue.Dequeue();
-        queue.Dequeue();
-        queue.Dequeue(); /* 15,16 */
-        queue.Enqueue(17);
-        queue.Enqueue(18);
-        queue.Dequeue();/* 16,17,18 */
-        queue.Enqueue(19);
-        queue.Enqueue(20);
-        queue.Dequeue();
-        queue.Dequeue(); /* 18,19,20 */
+                    var op2 = stack.Pop();
+                    var op1 = stack.Pop();
+                    float res;
+                    if (item == "+")
+                    {
+                        res = op1 + op2;
+                    }
+                    else if (item == "-")
+                    {
+                        res = op1 - op2;
+                    }
+                    else if (item == "*")
+                    {
+                        res = op1 * op2;
+                    }
+                    else
+                    {
+                        if (op2 == 0)
+                            throw new ApplicationException("Invalid Case 2!"); //6 2 + 5 5 - /
 
-        Console.WriteLine("Final contents:");
-        Console.WriteLine(String.Join(", ", queue.ToArray()));
+                        res = op1 / op2;
+                    }
 
+                    stack.Push(res);
+                }
+                else if (IsFloat(item))  
+                {
+                    stack.Push(float.Parse(item));  // I will turn it to a float number, not a string
+                }
+                else if (item == "")  // If there is nothing, dont do anything...
+                {
+                }
+                else
+                {
+                    throw new ApplicationException("Invalid Case 3!"); // And said that is an error e.g "A", "$"
+                }
+            }
+
+            if (stack.Count != 1)
+                throw new ApplicationException("Invalid Case 4!"); //5 6 
+
+            return stack.Pop();
+        }
     }
+
+}
 }

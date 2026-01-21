@@ -25,6 +25,12 @@
     private static int CountDuplicates(int[] data)
     {
         // Add code here.
-        return 0;
+        //How many data is? 
+        //How many values repeate? totalData - HasSet (uniqueValues) = duplicateValues
+        HashSet<int> uniqueValues = new HashSet<int>(data);
+
+        int totalData = data.Length;
+        int cleanDuplicateData = uniqueValues.Count;
+        return totalData - cleanDuplicateData;
     }
 }
