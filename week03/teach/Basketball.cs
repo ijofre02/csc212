@@ -17,10 +17,10 @@ public class Basketball
 {
     public static void Run()
     {
-        var players = new Dictionary<string, int>();
+        var players = new Dictionary<string, int>();   //Create a new dictionary, it need string (key) and int (item)
 
-        using var reader = new TextFieldParser("basketball.csv");
-        reader.TextFieldType = FieldType.Delimited;
+        using var reader = new TextFieldParser("basketball.csv"); // I supose that read the file wiht data
+        reader.TextFieldType = FieldType.Delimited;  // Eeeeeeeeh
         reader.SetDelimiters(",");
         reader.ReadFields(); // ignore header row
         while (!reader.EndOfData) {
